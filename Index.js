@@ -165,13 +165,13 @@ $(document).ready(function () {
     addRow();
   });
 
-  // ✅ DISPLAY SAVED DATA GROUPED BY DATE
+  // DISPLAY SAVED DATA GROUPED BY DATE
   function displaySavedData() {
     let data = JSON.parse(localStorage.getItem("invoiceData")) || [];
     let html = "";
 
     data.forEach((invoice, index) => {
-      // 🔵 Date Header + Delete Button
+      // Date Header + Delete Button
       html += `
       <tr class="table-primary">
         <th colspan="6" class="text-start">
@@ -185,7 +185,7 @@ $(document).ready(function () {
       </tr>
     `;
 
-      // ⚫ Column Headers
+      // Column Headers
       html += `
       <tr class="table-dark text-center">
         <th>Item</th>
@@ -199,7 +199,7 @@ $(document).ready(function () {
       </tr>
     `;
 
-      // 🟢 Data Rows
+      // Data Rows
       invoice.items.forEach((item) => {
         let grand =
           parseFloat(item.total) +
@@ -226,7 +226,7 @@ $(document).ready(function () {
     $("#savedTable").html(html);
   }
 
-  // ✅ PDF GENERATION
+  // PDF GENERATION
   $("#downloadPDF").click(function () {
     let data = JSON.parse(localStorage.getItem("invoiceData")) || [];
 
@@ -281,7 +281,7 @@ $(document).ready(function () {
     doc.save("invoice.pdf");
   });
 
-  // ✅ DELETE INVOICE (FIXED)
+  // DELETE INVOICE (FIXED)
   $(document).on("click", ".deleteInvoice", function () {
     let idx = $(this).data("index");
 
